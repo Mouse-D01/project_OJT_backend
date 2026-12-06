@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -41,6 +42,6 @@ public class Order {
     @Column(length = 15)
     private String receivePhone;
 
-    private LocalDate createdAt;
-    private LocalDate receivedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime receivedAt;
 }

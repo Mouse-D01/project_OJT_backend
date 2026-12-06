@@ -9,11 +9,11 @@ import lombok.*;
 @Setter
 @Builder
 @Entity
-@Table(name = "with_lists")
-public class WithList {
+@Table(name = "wish_lists")
+public class WishList {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long withListId;
+    private Long wishListId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")

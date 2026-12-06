@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -22,7 +23,7 @@ public class User {
     @Column(unique = true,  nullable = false, length = 100)
     private String username;
 
-    @Column(unique = true,  nullable = false)
+    @Column(unique = true)
     private String email;
 
     @Column(nullable = false, length = 100)
@@ -32,16 +33,17 @@ public class User {
     private String password;
     private String avatar;
 
-    @Column(unique = true, nullable = false, length = 15)
+    @Column(unique = true, length = 15)
     private String phone;
 
     @Column(nullable = false)
     private String address;
 
-    private LocalDate createdAt;
-    private LocalDate updatedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
     private Boolean isDeleted;
 
+    @Builder.Default
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "user_role",

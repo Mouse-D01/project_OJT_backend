@@ -15,6 +15,6 @@ public class Role {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long roleId;
 
-    @Column(columnDefinition = "ENUM('ADMIN', 'USER', 'MANAGER')")
+    @Column(columnDefinition = "ENUM('ROLE_ADMIN', 'ROLE_USER', 'ROLE_MANAGER')")
     private String roleName;
 }

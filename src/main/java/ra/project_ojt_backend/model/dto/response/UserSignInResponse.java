@@ -2,6 +2,8 @@ package ra.project_ojt_backend.model.dto.response;
 
 import lombok.*;
 
+import java.util.Set;
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -9,6 +11,6 @@ import lombok.*;
 @Builder
 public class UserSignInResponse {
     private String username;
-    private String fullName;
-    private String address;
+    private Set<String> roles;
+    private String token;
 }

@@ -6,6 +6,9 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import ra.project_ojt_backend.exception.BadRequestException;
+import ra.project_ojt_backend.exception.ConflictException;
+import ra.project_ojt_backend.exception.ResourceNotFoundException;
 import ra.project_ojt_backend.model.dto.response.ApiResponse;
 
 import java.time.LocalDateTime;
@@ -25,6 +28,39 @@ public class GlobalExceptionHandler {
                 .status(400)
                 .message("Lỗi nhập dữ liệu")
                 .data(errors)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
+    @ExceptionHandler(BadRequestException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiResponse<Object> handleBadRequestException(BadRequestException ex) {
+        return ApiResponse.<Object>builder()
+                .status(400)
+                .message(ex.getMessage())
+                .data(null)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ApiResponse<Object> handConflictException(ConflictException ex) {
+        return ApiResponse.<Object>builder()
+                .status(409)
+                .message(ex.getMessage())
+                .data(null)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ApiResponse<Object> handResourceNotFoundException(ResourceNotFoundException ex) {
+        return ApiResponse.<Object>builder()
+                .status(404)
+                .message(ex.getMessage())
+                .data(null)
                 .timestamp(LocalDateTime.now())
                 .build();
     }

@@ -35,7 +35,7 @@ public class CategoryService {
     // Lấy về thông tin danh mục theo id
     public CategoryResponse findCategoryById(Long id) {
         return categoryRepository.findById(id).map(this::toCategoryResponse).orElseThrow(() ->
-                new ResourceNotFoundException("Không tìm thấy danh mục với id: " + id));
+                new ResourceNotFoundException("Không tìm thấy danh mục với id " + id));
     }
 
     // Thêm mới danh mục
@@ -55,11 +55,7 @@ public class CategoryService {
     // Chỉnh sửa thông tin danh mục
     public CategoryResponse updateCategory(Long id, CategoryUpdateRequest categoryUpdateRequest) {
         Category category = categoryRepository.findById(id).orElseThrow(() ->
-                new ResourceNotFoundException("Không tìm thấy danh mục với id: " + id));
-        if(categoryRepository.existsByCategoryName(categoryUpdateRequest.getCategoryName())) {
-            throw new ConflictException("Tên danh mục đã tồn tại");
-        }
-
+                new ResourceNotFoundException("Không tìm thấy danh mục với id " + id));
         category.setCategoryName(categoryUpdateRequest.getCategoryName());
         category.setDescription(categoryUpdateRequest.getDescription());
         category.setStatus(categoryUpdateRequest.isStatus());
@@ -70,7 +66,7 @@ public class CategoryService {
     // Xóa danh mục
     public void deleteCategory(Long id) {
         Category category = categoryRepository.findById(id).orElseThrow(() ->
-                new ResourceNotFoundException("Không tìm thấy danh mục với id: " + id));
+                new ResourceNotFoundException("Không tìm thấy danh mục với id " + id));
         categoryRepository.delete(category);
     }
 

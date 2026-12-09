@@ -7,8 +7,8 @@ import lombok.*;
 @Getter
 @Setter
 @Builder
-public class CategoryCreate {
+public class CategoryUpdateRequest {
     private String categoryName;
     private String description;
-    private Byte status;
+    private boolean status;
 }

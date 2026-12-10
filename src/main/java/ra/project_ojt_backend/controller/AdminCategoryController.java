@@ -36,7 +36,7 @@ public class AdminCategoryController {
         if(page < 0) {
             page = 0;
         }
-        if(size <= 0 || size > 50) {
+        if(size <= 0 || size > 100) {
             size = 10;
         }
 

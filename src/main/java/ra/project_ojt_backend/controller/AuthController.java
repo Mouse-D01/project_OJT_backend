@@ -9,7 +9,7 @@ import ra.project_ojt_backend.model.dto.request.UserSignInRequest;
 import ra.project_ojt_backend.model.dto.response.ApiResponse;
 import ra.project_ojt_backend.model.dto.response.UserRegisterResponse;
 import ra.project_ojt_backend.model.dto.response.UserSignInResponse;
-import ra.project_ojt_backend.service.UserService;
+import ra.project_ojt_backend.service.AuthService;
 
 import java.time.LocalDateTime;
 
@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 @RequestMapping("/auth")
 @RequiredArgsConstructor
 public class AuthController {
-    private final UserService userService;
+    private final AuthService userService;
 
     // đăng ký tài khoản user
     @PostMapping("/sign-up")

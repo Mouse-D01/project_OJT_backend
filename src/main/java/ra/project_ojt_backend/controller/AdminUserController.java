@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import ra.project_ojt_backend.model.dto.response.ApiResponse;
 import ra.project_ojt_backend.model.dto.response.PageResponse;
 import ra.project_ojt_backend.model.dto.response.UserResponse;
-import ra.project_ojt_backend.service.UserService;
+import ra.project_ojt_backend.service.AdminUserService;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -19,7 +19,7 @@ import java.util.List;
 @RequestMapping("/admin/users")
 @RequiredArgsConstructor
 public class AdminUserController {
-    private final UserService userService;
+    private final AdminUserService userService;
 
     // Lấy ra danh sách người dùng  (phân trang và sắp xếp)
     @GetMapping
@@ -37,8 +37,8 @@ public class AdminUserController {
             size = 10;
         }
 
-        List<String> allowedSortFields = Arrays.asList("userId", "userName", "fullName", "status",
-                "address", "createAt", "updateAt", "isDeleted");
+        List<String> allowedSortFields = Arrays.asList("userId", "username", "fullName", "status",
+                "address", "createdAt", "updatedAt", "isDeleted");
 
         if(!allowedSortFields.contains(sort)) {
             sort = "userId";

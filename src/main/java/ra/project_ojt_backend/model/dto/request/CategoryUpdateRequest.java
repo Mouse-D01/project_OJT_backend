@@ -1,6 +1,7 @@
 package ra.project_ojt_backend.model.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
@@ -16,6 +17,6 @@ public class CategoryUpdateRequest {
 
     private String description;
 
-    @NotBlank(message = "Trạng thái không được để trống")
-    private boolean status;
+    @NotNull(message = "Trạng thái không được để trống")
+    private Boolean status;
 }

@@ -12,11 +12,13 @@ import ra.project_ojt_backend.model.dto.response.CategoryResponse;
 import ra.project_ojt_backend.model.dto.response.PageResponse;
 import ra.project_ojt_backend.model.entity.Category;
 import ra.project_ojt_backend.repository.CategoryRepository;
+import ra.project_ojt_backend.repository.ProductRepository;
 
 @Service
 @RequiredArgsConstructor
-public class CategoryService {
+public class AdminCategoryService {
     private final CategoryRepository categoryRepository;
+    private final ProductRepository productRepository;
 
     // lấy danh sách categories có phân trang và sắp xếp
     public PageResponse<CategoryResponse> findPageCategories(Pageable pageable) {
@@ -33,9 +35,9 @@ public class CategoryService {
     }
 
     // Lấy về thông tin danh mục theo id
-    public CategoryResponse findCategoryById(Long id) {
-        return categoryRepository.findById(id).map(this::toCategoryResponse).orElseThrow(() ->
-                new ResourceNotFoundException("Không tìm thấy danh mục với id " + id));
+    public CategoryResponse findCategoryById(Long categoryId) {
+        return categoryRepository.findById(categoryId).map(this::toCategoryResponse).orElseThrow(() ->
+                new ResourceNotFoundException("Không tìm thấy danh mục với id " + categoryId));
     }
 
     // Thêm mới danh mục
@@ -53,20 +55,26 @@ public class CategoryService {
     }
 
     // Chỉnh sửa thông tin danh mục
-    public CategoryResponse updateCategory(Long id, CategoryUpdateRequest categoryUpdateRequest) {
-        Category category = categoryRepository.findById(id).orElseThrow(() ->
-                new ResourceNotFoundException("Không tìm thấy danh mục với id " + id));
+    public CategoryResponse updateCategory(Long categoryId, CategoryUpdateRequest categoryUpdateRequest) {
+        Category category = categoryRepository.findById(categoryId).orElseThrow(() ->
+                new ResourceNotFoundException("Không tìm thấy danh mục với id " + categoryId));
+        if(categoryRepository.existsByCategoryNameAndCategoryIdNot(categoryUpdateRequest.getCategoryName(), categoryId)) {
+            throw new ConflictException("Tên danh mục đã tồn tại");
+        }
         category.setCategoryName(categoryUpdateRequest.getCategoryName());
         category.setDescription(categoryUpdateRequest.getDescription());
-        category.setStatus(categoryUpdateRequest.isStatus());
+        category.setStatus(categoryUpdateRequest.getStatus());
         Category savedCategory = categoryRepository.save(category);
         return toCategoryResponse(savedCategory);
     }
 
     // Xóa danh mục
-    public void deleteCategory(Long id) {
-        Category category = categoryRepository.findById(id).orElseThrow(() ->
-                new ResourceNotFoundException("Không tìm thấy danh mục với id " + id));
+    public void deleteCategory(Long categoryId) {
+        Category category = categoryRepository.findById(categoryId).orElseThrow(() ->
+                new ResourceNotFoundException("Không tìm thấy danh mục với id " + categoryId));
+        if(productRepository.existsByCategory_CategoryId(categoryId)) {
+            throw new ConflictException("Không thể xóa vì vẫn còn sản phẩm trong danh mục này");
+        }
         categoryRepository.delete(category);
     }
 

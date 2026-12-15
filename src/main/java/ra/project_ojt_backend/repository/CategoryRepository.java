@@ -7,4 +7,6 @@ import ra.project_ojt_backend.model.entity.Category;
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, Long> {
     boolean existsByCategoryName(String categoryName);
+
+    boolean existsByCategoryNameAndCategoryIdNot(String categoryName, Long categoryId);
 }

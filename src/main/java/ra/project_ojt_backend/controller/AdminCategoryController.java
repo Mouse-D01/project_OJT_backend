@@ -12,7 +12,7 @@ import ra.project_ojt_backend.model.dto.request.CategoryUpdateRequest;
 import ra.project_ojt_backend.model.dto.response.ApiResponse;
 import ra.project_ojt_backend.model.dto.response.CategoryResponse;
 import ra.project_ojt_backend.model.dto.response.PageResponse;
-import ra.project_ojt_backend.service.CategoryService;
+import ra.project_ojt_backend.service.AdminCategoryService;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -22,7 +22,7 @@ import java.util.List;
 @RequestMapping("/admin/categories")
 @RequiredArgsConstructor
 public class AdminCategoryController {
-    private final CategoryService categoryService;
+    private final AdminCategoryService categoryService;
 
     // Lấy về danh sách tất cả danh mục (sắp xếp và phân trang)
     @GetMapping
@@ -59,13 +59,13 @@ public class AdminCategoryController {
     }
 
     // Lấy về thông tin danh mục theo id
-    @GetMapping("/{id}")
+    @GetMapping("/{categoryId}")
     @ResponseStatus(HttpStatus.OK)
-    public ApiResponse<CategoryResponse> findCategoryById(@PathVariable Long id) {
+    public ApiResponse<CategoryResponse> findCategoryById(@PathVariable Long categoryId) {
         return ApiResponse.<CategoryResponse>builder()
                 .status(200)
                 .message("Tìm thấy danh mục")
-                .data(categoryService.findCategoryById(id))
+                .data(categoryService.findCategoryById(categoryId))
                 .timestamp(LocalDateTime.now())
                 .build();
     }
@@ -83,22 +83,22 @@ public class AdminCategoryController {
     }
 
     // Chỉnh sửa thông tin danh mục
-    @PutMapping("/{id}")
+    @PutMapping("/{categoryId}")
     @ResponseStatus(HttpStatus.OK)
-    public ApiResponse<CategoryResponse> updateCategory(@PathVariable Long id, @Valid @RequestBody CategoryUpdateRequest categoryUpdateRequest) {
+    public ApiResponse<CategoryResponse> updateCategory(@PathVariable Long categoryId, @Valid @RequestBody CategoryUpdateRequest categoryUpdateRequest) {
         return ApiResponse.<CategoryResponse>builder()
                 .status(200)
                 .message("Sửa thông tin danh mục thành công")
-                .data(categoryService.updateCategory(id, categoryUpdateRequest))
+                .data(categoryService.updateCategory(categoryId, categoryUpdateRequest))
                 .timestamp(LocalDateTime.now())
                 .build();
     }
 
     // Xóa danh mục
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{categoryId}")
     @ResponseStatus(HttpStatus.OK)
-    public ApiResponse<Void> deleteCategory(@PathVariable Long id) {
-        categoryService.deleteCategory(id);
+    public ApiResponse<Void> deleteCategory(@PathVariable Long categoryId) {
+        categoryService.deleteCategory(categoryId);
         return ApiResponse.<Void>builder()
                 .status(200)
                 .message("Xóa danh mục thành công")

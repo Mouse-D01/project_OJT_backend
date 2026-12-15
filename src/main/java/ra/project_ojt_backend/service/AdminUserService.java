@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import ra.project_ojt_backend.model.dto.response.PageResponse;
 import ra.project_ojt_backend.model.dto.response.UserResponse;
 import ra.project_ojt_backend.model.entity.Role;
@@ -12,10 +13,11 @@ import ra.project_ojt_backend.repository.UserRepository;
 
 @Service
 @RequiredArgsConstructor
-public class UserService {
+public class AdminUserService {
     private final UserRepository userRepository;
 
     // Lấy ra danh sách người dùng  (phân trang và sắp xếp)
+    @Transactional(readOnly = true)
     public PageResponse<UserResponse> getPageUsers(Pageable pageable) {
         Page<UserResponse>  users = userRepository.findAll(pageable).map(this::toUserResponse);
         return PageResponse.<UserResponse>builder()

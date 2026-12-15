@@ -15,12 +15,12 @@ public class UserResponse {
     private String username;
     private String email;
     private String fullName;
-    private boolean status;
+    private Boolean status;
     private String avatar;
     private String phone;
     private String address;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private boolean isDeleted;
+    private Boolean isDeleted;
     List<String> roles;
 }

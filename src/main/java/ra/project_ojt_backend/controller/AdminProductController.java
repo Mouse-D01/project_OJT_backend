@@ -33,13 +33,17 @@ public class AdminProductController {
     ) {
         if(page < 0) page = 0;
         if (size <= 0 || size > 100) size = 10;
+
         List<String> allowedSortFields = List.of("productId","sku", "productName", "description",
                 "unitPrice", "stockQuantity", "category", "createdAt", "updatedAt", "status");
+
         if(!allowedSortFields.contains(sort)) sort = "unitPrice";
         Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction)
                 ? Sort.Direction.ASC : Sort.Direction.DESC;
+
         Sort sortBy = Sort.by(sortDirection, sort);
         Pageable  pageable = PageRequest.of(page, size, sortBy);
+
         return ApiResponse.<PageResponse<ProductResponse>>builder()
                 .status(200)
                 .message("Lấy danh sách sản phẩm thành công")

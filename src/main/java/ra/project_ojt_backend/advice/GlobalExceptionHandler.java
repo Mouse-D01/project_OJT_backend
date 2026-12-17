@@ -64,4 +64,17 @@ public class GlobalExceptionHandler {
                 .timestamp(LocalDateTime.now())
                 .build();
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiResponse<Object> handleIllegalArgumentException(IllegalArgumentException ex) {
+        return ApiResponse.<Object>builder()
+                .status(400)
+                .message("Lỗi dữ liệu đầu vào")
+                .data(null)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
+    
 }

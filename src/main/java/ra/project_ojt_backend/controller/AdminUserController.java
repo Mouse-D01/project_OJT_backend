@@ -12,8 +12,6 @@ import ra.project_ojt_backend.model.dto.response.UserResponse;
 import ra.project_ojt_backend.service.AdminUserService;
 
 import java.time.LocalDateTime;
-import java.util.Arrays;
-import java.util.List;
 
 @RestController
 @RequestMapping("/admin/users")
@@ -30,15 +28,6 @@ public class AdminUserController {
             @RequestParam(name = "sort", defaultValue = "userId") String sort,
             @RequestParam(name = "direction", defaultValue = "asc") String direction
     ) {
-        if(page < 0) page = 0;
-        if(size < 1 || size > 100) size = 10;
-
-        List<String> allowedSortFields = Arrays.asList("userId", "username", "fullName", "status",
-                "address", "createdAt", "updatedAt", "isDeleted");
-
-        if(!allowedSortFields.contains(sort)) {
-            sort = "userId";
-        }
         Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction)
                 ? Sort.Direction.ASC : Sort.Direction.DESC;
 

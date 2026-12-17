@@ -15,8 +15,6 @@ import ra.project_ojt_backend.model.dto.response.PageResponse;
 import ra.project_ojt_backend.service.AdminCategoryService;
 
 import java.time.LocalDateTime;
-import java.util.Arrays;
-import java.util.List;
 
 @RestController
 @RequestMapping("/admin/categories")
@@ -33,14 +31,6 @@ public class AdminCategoryController {
             @RequestParam(name = "sort", defaultValue = "categoryId") String sort,
             @RequestParam(name = "direction", defaultValue = "asc") String direction
     ) {
-        if(page < 0) page = 0;
-        if(size <= 0 || size > 100) size = 10;
-
-        List<String> allowedSortFields = Arrays.asList("categoryId", "categoryName", "status");
-        if(!allowedSortFields.contains(sort)) {
-            sort = "categoryId";
-        }
-
         Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction)
                 ? Sort.Direction.ASC : Sort.Direction.DESC;
 

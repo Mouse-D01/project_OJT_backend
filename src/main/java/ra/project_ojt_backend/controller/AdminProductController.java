@@ -14,7 +14,6 @@ import ra.project_ojt_backend.model.dto.response.ProductResponse;
 import ra.project_ojt_backend.service.AdminProductService;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @RestController
 @RequestMapping("/admin/products")
@@ -31,13 +30,6 @@ public class AdminProductController {
             @RequestParam(name = "sort", defaultValue = "unitPrice") String sort,
             @RequestParam(name = "direction", defaultValue = "asc") String direction
     ) {
-        if(page < 0) page = 0;
-        if (size <= 0 || size > 100) size = 10;
-
-        List<String> allowedSortFields = List.of("productId","sku", "productName", "description",
-                "unitPrice", "stockQuantity", "category", "createdAt", "updatedAt", "status");
-
-        if(!allowedSortFields.contains(sort)) sort = "unitPrice";
         Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction)
                 ? Sort.Direction.ASC : Sort.Direction.DESC;
 

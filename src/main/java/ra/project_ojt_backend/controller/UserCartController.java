@@ -1,0 +1,56 @@
+package ra.project_ojt_backend.controller;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+import ra.project_ojt_backend.model.dto.request.AddProductToCartDTO;
+import ra.project_ojt_backend.model.dto.response.ApiResponse;
+import ra.project_ojt_backend.model.dto.response.CartItemResponse;
+import ra.project_ojt_backend.security.UserDetailCustom;
+import ra.project_ojt_backend.service.UserCartService;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@RestController
+@RequestMapping("/user/cart")
+@RequiredArgsConstructor
+public class UserCartController {
+    private final UserCartService userCartService;
+
+    // Danh sách sản phẩm trong giỏ hàng
+    @GetMapping("/list")
+    @ResponseStatus(HttpStatus.OK)
+    public ApiResponse<List<CartItemResponse>> findAllCartItems(@AuthenticationPrincipal UserDetailCustom userDetailCustom) {
+        Long userId = userDetailCustom.getUser().getUserId();
+        return ApiResponse.<List<CartItemResponse>>builder()
+                .status(200)
+                .message("Lấy danh sách sản phẩm trong giỏ hàng thành công")
+                .data(userCartService.findAllCartItems(userId))
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
+    // Thêm mới sản phẩm vào giỏ hàng (payload: productId and quantity)
+    @PostMapping("/add")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<CartItemResponse> addProductToCart(
+            @AuthenticationPrincipal UserDetailCustom userDetailCustom,
+            @RequestBody AddProductToCartDTO addProductToCartDTO
+            ) {
+        Long userId = userDetailCustom.getUser().getUserId();
+        return ApiResponse.<CartItemResponse>builder()
+                .status(201)
+                .message("Thêm sản phẩm vào giỏ thành công")
+                .data(userCartService.addProductToCart(userId, addProductToCartDTO.getProductId(), addProductToCartDTO.getOrderQuantity()))
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
+    // Thay đổi số lượng đặt hàng của 1 sản phẩm  (payload :quantity)
+
+    // Xóa 1 sản phẩm trong giỏ hàng
+
+    // Đặt hàng
+}

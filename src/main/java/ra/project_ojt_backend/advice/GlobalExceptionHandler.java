@@ -1,6 +1,7 @@
 package ra.project_ojt_backend.advice;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -76,5 +77,25 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
-    
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiResponse<Object> handleHttpMessageNotReadableException(HttpMessageNotReadableException ex) {
+        return ApiResponse.<Object>builder()
+                .status(400)
+                .message("Json sai cú pháp")
+                .data(null)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ApiResponse<Object> handleException(Exception ex) {
+        return ApiResponse.<Object>builder()
+                .status(500)
+                .message("Lỗi hệ thống")
+                .data(null)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
 }

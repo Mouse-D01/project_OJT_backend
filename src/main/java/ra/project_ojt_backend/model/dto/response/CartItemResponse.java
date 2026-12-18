@@ -14,7 +14,7 @@ public class CartItemResponse {
     private Long productId;
     private String productName;
     private String image;
-    private BigDecimal unitPrice;
     private int orderQuantity;
+    private BigDecimal unitPrice;
     private BigDecimal totalPrice;
 }

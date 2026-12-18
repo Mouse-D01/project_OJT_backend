@@ -88,14 +88,14 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
-    @ExceptionHandler(Exception.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ApiResponse<Object> handleException(Exception ex) {
-        return ApiResponse.<Object>builder()
-                .status(500)
-                .message("Lỗi hệ thống")
-                .data(null)
-                .timestamp(LocalDateTime.now())
-                .build();
-    }
+//    @ExceptionHandler(Exception.class)
+//    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+//    public ApiResponse<Object> handleException(Exception ex) {
+//        return ApiResponse.<Object>builder()
+//                .status(500)
+//                .message("Lỗi hệ thống")
+//                .data(null)
+//                .timestamp(LocalDateTime.now())
+//                .build();
+//    }
 }

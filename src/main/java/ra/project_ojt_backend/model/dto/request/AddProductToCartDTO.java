@@ -14,5 +14,5 @@ public class AddProductToCartDTO {
     private Long productId;
 
     @Min(value = 1, message = "Số lượng không thể nhỏ hơn 1")
-    private int orderQuantity;
+    private int quantity;
 }

@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import ra.project_ojt_backend.model.dto.request.AddProductToCartDTO;
+import ra.project_ojt_backend.model.dto.request.CartItemQuantityChangeDTO;
 import ra.project_ojt_backend.model.dto.response.ApiResponse;
 import ra.project_ojt_backend.model.dto.response.CartItemResponse;
 import ra.project_ojt_backend.security.UserDetailCustom;
@@ -43,12 +44,27 @@ public class UserCartController {
         return ApiResponse.<CartItemResponse>builder()
                 .status(201)
                 .message("Thêm sản phẩm vào giỏ thành công")
-                .data(userCartService.addProductToCart(userId, addProductToCartDTO.getProductId(), addProductToCartDTO.getOrderQuantity()))
+                .data(userCartService.addProductToCart(userId, addProductToCartDTO.getProductId(), addProductToCartDTO.getQuantity()))
                 .timestamp(LocalDateTime.now())
                 .build();
     }
 
     // Thay đổi số lượng đặt hàng của 1 sản phẩm  (payload :quantity)
+    @PutMapping("/items/{cartItemId}")
+    @ResponseStatus(HttpStatus.OK)
+    public ApiResponse<CartItemResponse> updateItemQuantityFromCart(
+            @AuthenticationPrincipal UserDetailCustom userDetailCustom,
+            @PathVariable Long cartItemId,
+            @RequestBody CartItemQuantityChangeDTO cart
+            ) {
+        Long userId = userDetailCustom.getUser().getUserId();
+        return ApiResponse.<CartItemResponse>builder()
+                .status(201)
+                .message("Sửa số lượng đặt hàng của sản phẩm thành công")
+                .data(userCartService.updateItemQuantityFromCart(userId, cartItemId, cart.getQuantity()))
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
 
     // Xóa 1 sản phẩm trong giỏ hàng
 

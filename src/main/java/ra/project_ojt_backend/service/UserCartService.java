@@ -45,8 +45,14 @@ public class UserCartService {
     }
 
     // Thay đổi số lượng đặt hàng của 1 sản phẩm  (payload :quantity)
+    public CartItemResponse updateItemQuantityFromCart(Long userId, Long cartItemId, int quantity) {
+        ShoppingCart cart = shoppingCartRepository.findByUser_UserIdAndShoppingCartId(userId, cartItemId);
+        cart.setOrderQuantity(quantity);
+        return toCartItemResponse(shoppingCartRepository.save(cart));
+    }
 
     // Xóa 1 sản phẩm trong giỏ hàng
+
 
     // Đặt hàng
 

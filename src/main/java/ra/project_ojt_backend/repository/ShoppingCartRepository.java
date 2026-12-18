@@ -14,4 +14,7 @@ public interface ShoppingCartRepository extends JpaRepository<ShoppingCart, Long
 
     // lấy sản phẩm đã tồn tại trong giỏ của User
     Optional<ShoppingCart> findByUser_UserIdAndProduct_ProductId(Long userId, Long productId);
+
+    // lấy đơn hàng bằng userid và shoppingCartId
+    ShoppingCart findByUser_UserIdAndShoppingCartId(Long userId, Long shoppingCartId);
 }

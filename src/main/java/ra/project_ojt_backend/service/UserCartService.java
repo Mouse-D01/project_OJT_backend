@@ -2,6 +2,7 @@ package ra.project_ojt_backend.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import ra.project_ojt_backend.exception.ResourceNotFoundException;
 import ra.project_ojt_backend.model.dto.response.CartItemResponse;
 import ra.project_ojt_backend.model.entity.Product;
 import ra.project_ojt_backend.model.entity.ShoppingCart;
@@ -27,7 +28,9 @@ public class UserCartService {
 
     // Thêm mới sản phẩm vào giỏ hàng (payload: productId and quantity)
     public CartItemResponse addProductToCart(Long userId, Long productId, int quantity) {
-        Product product = productRepository.findById(productId).get();
+        Product product = productRepository.findById(productId).orElseThrow(() ->
+                new ResourceNotFoundException("Không tìm thấy sản phẩm với id: " + productId));
+
         User user = userRepository.findById(userId).get();
 
         ShoppingCart cartItem = shoppingCartRepository.findByUser_UserIdAndProduct_ProductId(userId, productId).orElse(null);
@@ -46,13 +49,19 @@ public class UserCartService {
 
     // Thay đổi số lượng đặt hàng của 1 sản phẩm  (payload :quantity)
     public CartItemResponse updateItemQuantityFromCart(Long userId, Long cartItemId, int quantity) {
-        ShoppingCart cart = shoppingCartRepository.findByUser_UserIdAndShoppingCartId(userId, cartItemId);
+        ShoppingCart cart = shoppingCartRepository.findByUser_UserIdAndShoppingCartId(userId, cartItemId).orElseThrow(() ->
+                new ResourceNotFoundException("Không tìm thấy sản phẩm có id " + cartItemId + " trong giỏ hàng"));
         cart.setOrderQuantity(quantity);
         return toCartItemResponse(shoppingCartRepository.save(cart));
     }
 
-    // Xóa 1 sản phẩm trong giỏ hàng
-
+    // Xóa 1 sản phẩm trong giỏ hàng (trả về những sp còn lại trong giỏ của user)
+    public List<CartItemResponse> deleteItemFromCart(Long userId, Long cartItemId) {
+        ShoppingCart cart = shoppingCartRepository.findByUser_UserIdAndShoppingCartId(userId, cartItemId).orElseThrow(() ->
+                new ResourceNotFoundException("Không tìm thấy sản phẩm có id " + cartItemId + " trong giỏ hàng"));
+        shoppingCartRepository.delete(cart);
+        return findAllCartItems(userId);
+    }
 
     // Đặt hàng
 

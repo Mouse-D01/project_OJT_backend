@@ -66,7 +66,21 @@ public class UserCartController {
                 .build();
     }
 
-    // Xóa 1 sản phẩm trong giỏ hàng
+    // Xóa 1 sản phẩm trong giỏ hàng (trả về những sp còn lại trong giỏ của user)
+    @DeleteMapping("/items/{cartItemId}")
+    @ResponseStatus(HttpStatus.OK)
+    public ApiResponse<List<CartItemResponse>> deleteItemFromCart(
+            @AuthenticationPrincipal UserDetailCustom userDetailCustom,
+            @PathVariable Long cartItemId
+    ) {
+        Long userId = userDetailCustom.getUser().getUserId();
+        return ApiResponse.<List<CartItemResponse>>builder()
+                .status(200)
+                .message("Xóa sản phẩm thành công")
+                .data(userCartService.deleteItemFromCart(userId, cartItemId))
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
 
     // Đặt hàng
 }

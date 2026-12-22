@@ -43,5 +43,5 @@ public class Order {
     private String receivePhone;
 
     private LocalDateTime createdAt;
-    private LocalDateTime receivedAt;
+    private LocalDate receivedAt;
 }

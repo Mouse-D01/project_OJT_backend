@@ -1,13 +1,16 @@
 package ra.project_ojt_backend.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import ra.project_ojt_backend.model.dto.request.AddProductToCartDTO;
 import ra.project_ojt_backend.model.dto.request.CartItemQuantityChangeDTO;
+import ra.project_ojt_backend.model.dto.request.CheckoutRequest;
 import ra.project_ojt_backend.model.dto.response.ApiResponse;
 import ra.project_ojt_backend.model.dto.response.CartItemResponse;
+import ra.project_ojt_backend.model.dto.response.OrderResponse;
 import ra.project_ojt_backend.security.UserDetailCustom;
 import ra.project_ojt_backend.service.UserCartService;
 
@@ -38,7 +41,7 @@ public class UserCartController {
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<CartItemResponse> addProductToCart(
             @AuthenticationPrincipal UserDetailCustom userDetailCustom,
-            @RequestBody AddProductToCartDTO addProductToCartDTO
+            @Valid @RequestBody AddProductToCartDTO addProductToCartDTO
             ) {
         Long userId = userDetailCustom.getUser().getUserId();
         return ApiResponse.<CartItemResponse>builder()
@@ -55,7 +58,7 @@ public class UserCartController {
     public ApiResponse<CartItemResponse> updateItemQuantityFromCart(
             @AuthenticationPrincipal UserDetailCustom userDetailCustom,
             @PathVariable Long cartItemId,
-            @RequestBody CartItemQuantityChangeDTO cart
+            @Valid @RequestBody CartItemQuantityChangeDTO cart
             ) {
         Long userId = userDetailCustom.getUser().getUserId();
         return ApiResponse.<CartItemResponse>builder()
@@ -83,4 +86,18 @@ public class UserCartController {
     }
 
     // Đặt hàng
+    @PostMapping("/checkout")
+    @ResponseStatus(HttpStatus.OK)
+    public ApiResponse<OrderResponse> checkout(
+            @AuthenticationPrincipal UserDetailCustom userDetailCustom,
+            @Valid @RequestBody CheckoutRequest checkoutRequest
+    ) {
+        Long userId = userDetailCustom.getUser().getUserId();
+        return ApiResponse.<OrderResponse>builder()
+                .status(200)
+                .message("Đặt hàng thành công")
+                .data(userCartService.checkout(userId, checkoutRequest))
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
 }

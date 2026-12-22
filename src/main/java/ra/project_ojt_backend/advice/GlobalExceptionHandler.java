@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import ra.project_ojt_backend.exception.BadRequestException;
 import ra.project_ojt_backend.exception.ConflictException;
+import ra.project_ojt_backend.exception.InsufficientStockException;
 import ra.project_ojt_backend.exception.ResourceNotFoundException;
 import ra.project_ojt_backend.model.dto.response.ApiResponse;
 
@@ -66,6 +67,7 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
+    // lỗi khi truyền page, size, sort
     @ExceptionHandler(IllegalArgumentException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ApiResponse<Object> handleIllegalArgumentException(IllegalArgumentException ex) {
@@ -77,12 +79,24 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
+    // lỗi json
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ApiResponse<Object> handleHttpMessageNotReadableException(HttpMessageNotReadableException ex) {
         return ApiResponse.<Object>builder()
                 .status(400)
                 .message("Json sai cú pháp")
+                .data(null)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
+    @ExceptionHandler(InsufficientStockException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ApiResponse<Object> handleInsufficientStockException(InsufficientStockException ex) {
+        return ApiResponse.<Object>builder()
+                .status(409)
+                .message(ex.getMessage())
                 .data(null)
                 .timestamp(LocalDateTime.now())
                 .build();

@@ -19,7 +19,7 @@ public class CheckoutRequest {
     private String receiveAddress;
 
     @NotBlank(message = "Số điện thoại không được để trống")
-    @Pattern(regexp = "^(0)(3[2-9]|5[25689]|7[06-9]|8[0-9]|9[0-46-9])[0-9]{7}$",
+    @Pattern(regexp = "^(?:\\+?84|0)(?:3[2-9]|5[25689]|7[06-9]|8[1-9]|9[0-46-9])\\d{7}$",
             message = "Số điện thoại không đúng định dạng")
     private String receivePhone;
 

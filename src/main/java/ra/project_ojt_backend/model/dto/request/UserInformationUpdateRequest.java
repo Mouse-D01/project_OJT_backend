@@ -12,10 +12,6 @@ import lombok.*;
 @Setter
 @Builder
 public class UserInformationUpdateRequest {
-    @NotBlank(message = "Username không được để trống")
-    @Size(min = 6, max = 100, message = "Username phải từ 6-100 ký tự")
-    private String username;
-
     @NotBlank(message = "Tên không được để trống")
     private String fullName;
 

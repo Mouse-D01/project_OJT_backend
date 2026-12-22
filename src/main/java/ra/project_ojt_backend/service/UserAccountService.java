@@ -53,7 +53,6 @@ public class UserAccountService {
             throw new ConflictException("Số điện thoại đã được sử dụng");
         }
 
-        user.setUsername(userUpdateRequest.getUsername());
         user.setFullName(userUpdateRequest.getFullName());
         user.setEmail(userUpdateRequest.getEmail());
         user.setAvatar(userUpdateRequest.getAvatar());
@@ -83,6 +82,7 @@ public class UserAccountService {
                 new ResourceNotFoundException("Không tìm thấy người dùng với id " +  userId));
         if(passwordEncoder.matches(oldPassword, user.getPassword())) {
             user.setPassword(passwordEncoder.encode(newPassword));
+            user.setUpdatedAt(LocalDateTime.now());
             userRepository.save(user);
         } else {
             throw new BadRequestException("Mật khẩu cũ không chính xác");

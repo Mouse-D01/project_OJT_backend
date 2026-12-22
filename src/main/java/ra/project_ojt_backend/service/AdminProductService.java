@@ -2,7 +2,9 @@ package ra.project_ojt_backend.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ra.project_ojt_backend.exception.ConflictException;
@@ -26,7 +28,11 @@ public class AdminProductService {
 
     // Lấy về danh sách tất cả sản phẩm (sắp xếp và phân trang)
     @Transactional(readOnly = true)
-    public PageResponse<ProductResponse> findPageProducts(Pageable pageable) {
+    public PageResponse<ProductResponse> findPageProducts(int page, int size, String sort, String direction) {
+        Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction) ? Sort.Direction.ASC : Sort.Direction.DESC;
+        Sort sortBy =  Sort.by(sortDirection, sort);
+        Pageable pageable = PageRequest.of(page, size, sortBy);
+
         Page<ProductResponse> pageProducts = productRepository.findAll(pageable).map(this::mapToProductResponse);
         return PageResponse.<ProductResponse>builder()
                 .content(pageProducts.getContent())

@@ -2,9 +2,6 @@ package ra.project_ojt_backend.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import ra.project_ojt_backend.model.dto.request.CategoryCreateRequest;
@@ -31,16 +28,10 @@ public class AdminCategoryController {
             @RequestParam(name = "sort", defaultValue = "categoryId") String sort,
             @RequestParam(name = "direction", defaultValue = "asc") String direction
     ) {
-        Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction)
-                ? Sort.Direction.ASC : Sort.Direction.DESC;
-
-        Sort sortBy = Sort.by(sortDirection, sort);
-        Pageable pageable = PageRequest.of(page, size, sortBy);
-
         return ApiResponse.<PageResponse<CategoryResponse>>builder()
                 .status(200)
                 .message("Lấy danh sách danh mục thành công")
-                .data(categoryService.findPageCategories(pageable))
+                .data(categoryService.findPageCategories(page, size, sort, direction))
                 .timestamp(LocalDateTime.now())
                 .build();
     }

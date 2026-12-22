@@ -1,5 +1,6 @@
 package ra.project_ojt_backend.advice;
 
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
@@ -79,6 +80,18 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
+    // lỗi khi truyền sai sort
+    @ExceptionHandler(PropertyReferenceException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiResponse<Object> handlePropertyReferenceException(PropertyReferenceException ex) {
+        return ApiResponse.<Object>builder()
+                .status(400)
+                .message("Lỗi dữ liệu đầu vào")
+                .data(null)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
     // lỗi json
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
@@ -91,6 +104,7 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
+    // lỗi số lượng đặt hàng nhiều hơn tồn kho
     @ExceptionHandler(InsufficientStockException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ApiResponse<Object> handleInsufficientStockException(InsufficientStockException ex) {

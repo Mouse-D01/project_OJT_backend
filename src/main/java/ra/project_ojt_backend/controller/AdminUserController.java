@@ -1,9 +1,6 @@
 package ra.project_ojt_backend.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import ra.project_ojt_backend.model.dto.response.ApiResponse;
@@ -28,16 +25,10 @@ public class AdminUserController {
             @RequestParam(name = "sort", defaultValue = "userId") String sort,
             @RequestParam(name = "direction", defaultValue = "asc") String direction
     ) {
-        Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction)
-                ? Sort.Direction.ASC : Sort.Direction.DESC;
-
-        Sort sortBy = Sort.by(sortDirection, sort);
-        Pageable pageable = PageRequest.of(page, size, sortBy);
-
         return ApiResponse.<PageResponse<UserResponse>>builder()
                 .status(200)
                 .message("Lấy danh sách người dùng thành công")
-                .data(userService.getPageUsers(pageable))
+                .data(userService.getPageUsers(page, size, sort, direction))
                 .timestamp(LocalDateTime.now())
                 .build();
     }

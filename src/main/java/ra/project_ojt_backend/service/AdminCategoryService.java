@@ -2,7 +2,9 @@ package ra.project_ojt_backend.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import ra.project_ojt_backend.exception.ConflictException;
 import ra.project_ojt_backend.exception.ResourceNotFoundException;
@@ -21,16 +23,20 @@ public class AdminCategoryService {
     private final ProductRepository productRepository;
 
     // lấy danh sách categories có phân trang và sắp xếp
-    public PageResponse<CategoryResponse> findPageCategories(Pageable pageable) {
-        Page<CategoryResponse> page = categoryRepository.findAll(pageable).map(this::toCategoryResponse);
+    public PageResponse<CategoryResponse> findPageCategories(int page, int size, String sort, String direction) {
+        Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction) ? Sort.Direction.ASC : Sort.Direction.DESC;
+        Sort sortBy =  Sort.by(sortDirection, sort);
+        Pageable pageable = PageRequest.of(page, size, sortBy);
+
+        Page<CategoryResponse> pageCategories = categoryRepository.findAll(pageable).map(this::toCategoryResponse);
         return PageResponse.<CategoryResponse>builder()
-                .content(page.getContent())
-                .pageNumber(page.getNumber())
-                .size(page.getSize())
-                .totalElements(page.getTotalElements())
-                .totalPages(page.getTotalPages())
-                .first(page.isFirst())
-                .last(page.isLast())
+                .content(pageCategories.getContent())
+                .pageNumber(pageCategories.getNumber())
+                .size(pageCategories.getSize())
+                .totalElements(pageCategories.getTotalElements())
+                .totalPages(pageCategories.getTotalPages())
+                .first(pageCategories.isFirst())
+                .last(pageCategories.isLast())
                 .build();
     }
 

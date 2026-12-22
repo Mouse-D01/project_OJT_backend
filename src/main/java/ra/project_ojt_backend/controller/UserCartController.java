@@ -62,7 +62,7 @@ public class UserCartController {
             ) {
         Long userId = userDetailCustom.getUser().getUserId();
         return ApiResponse.<CartItemResponse>builder()
-                .status(201)
+                .status(200)
                 .message("Sửa số lượng đặt hàng của sản phẩm thành công")
                 .data(userCartService.updateItemQuantityFromCart(userId, cartItemId, cart.getQuantity()))
                 .timestamp(LocalDateTime.now())

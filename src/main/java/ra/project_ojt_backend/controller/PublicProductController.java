@@ -28,16 +28,10 @@ public class PublicProductController {
             @RequestParam(name = "sort", defaultValue = "unitPrice") String sort,
             @RequestParam(name = "direction", defaultValue = "asc") String direction
     ) {
-        Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction)
-                ? Sort.Direction.ASC : Sort.Direction.DESC;
-
-        Sort sortBy = Sort.by(sortDirection, sort);
-        Pageable pageable = PageRequest.of(page, size, sortBy);
-
         return ApiResponse.<PageResponse<ProductResponse>>builder()
                 .status(200)
                 .message("Lấy danh sách sản phẩm thành công")
-                .data(publicProductService.findPageProducts(pageable))
+                .data(publicProductService.findPageProducts(page, size, sort, direction))
                 .timestamp(LocalDateTime.now())
                 .build();
     }

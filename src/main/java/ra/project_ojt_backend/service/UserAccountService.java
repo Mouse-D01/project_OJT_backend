@@ -43,9 +43,6 @@ public class UserAccountService {
         User user = userRepository.findById(userId).orElseThrow(() ->
                 new ResourceNotFoundException("Không tìm thấy thông tin người dùng với id " + userId));
 
-        if(userRepository.existsByUsernameAndUserIdNot(userUpdateRequest.getUsername(),  userId)) {
-            throw new ConflictException("Đã tồn tại username " +  userUpdateRequest.getUsername());
-        }
         if(userRepository.existsByEmailAndUserIdNot(userUpdateRequest.getEmail(),  userId)) {
             throw new ConflictException("Email đã tồn tại");
         }

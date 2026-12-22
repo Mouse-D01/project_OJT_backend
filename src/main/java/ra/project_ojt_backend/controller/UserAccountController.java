@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import ra.project_ojt_backend.model.dto.request.UserChangePasswordRequest;
 import ra.project_ojt_backend.model.dto.request.UserInformationUpdateRequest;
 import ra.project_ojt_backend.model.dto.response.ApiResponse;
 import ra.project_ojt_backend.model.dto.response.UserInformationResponse;
@@ -51,4 +52,19 @@ public class UserAccountController {
     }
 
     // Thay đổi mật khẩu (payload : oldPass, newPass, confirmNewPass)
+    @PutMapping("/change-password")
+    @ResponseStatus(HttpStatus.OK)
+    public ApiResponse<Void> userChangePassword(
+            @AuthenticationPrincipal UserDetailCustom userDetailCustom,
+            @Valid @RequestBody UserChangePasswordRequest userPassword
+    ) {
+        Long userId = userDetailCustom.getUser().getUserId();
+        userAccountService.userChangePassword(userId, userPassword.getOldPassword(), userPassword.getNewPassword());
+        return ApiResponse.<Void>builder()
+                .status(200)
+                .message("Thay đổi mật khẩu thành công")
+                .data(null)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
 }

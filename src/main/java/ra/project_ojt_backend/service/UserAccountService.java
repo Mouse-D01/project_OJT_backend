@@ -1,7 +1,9 @@
 package ra.project_ojt_backend.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import ra.project_ojt_backend.exception.BadRequestException;
 import ra.project_ojt_backend.exception.ConflictException;
 import ra.project_ojt_backend.exception.ResourceNotFoundException;
 import ra.project_ojt_backend.model.dto.request.UserInformationUpdateRequest;
@@ -15,6 +17,7 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class UserAccountService {
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     // Thông tin tài khoản người dùng
     public UserInformationResponse getUserInformation(Long userId) {
@@ -75,4 +78,14 @@ public class UserAccountService {
     }
 
     // Thay đổi mật khẩu (payload : oldPass, newPass, confirmNewPass)
+    public void userChangePassword(Long userId, String oldPassword, String newPassword) {
+        User user = userRepository.findById(userId).orElseThrow(() ->
+                new ResourceNotFoundException("Không tìm thấy người dùng với id " +  userId));
+        if(passwordEncoder.matches(oldPassword, user.getPassword())) {
+            user.setPassword(passwordEncoder.encode(newPassword));
+            userRepository.save(user);
+        } else {
+            throw new BadRequestException("Mật khẩu cũ không chính xác");
+        }
+    }
 }

@@ -57,7 +57,7 @@ public class UserCartService {
     // 3.Thay đổi số lượng đặt hàng của 1 sản phẩm  (payload :quantity)
     public CartItemResponse updateItemQuantityFromCart(Long userId, Long cartItemId, int quantity) {
         ShoppingCart cart = shoppingCartRepository.findByUser_UserIdAndShoppingCartId(userId, cartItemId).orElseThrow(() ->
-                new ResourceNotFoundException("Không tìm thấy sản phẩm có id " + cartItemId + " trong giỏ hàng"));
+                new ResourceNotFoundException("Không tìm thấy sản phẩm trong giỏ hàng, cardItemId: " + cartItemId));
         cart.setOrderQuantity(quantity);
         return toCartItemResponse(shoppingCartRepository.save(cart));
     }
@@ -65,7 +65,7 @@ public class UserCartService {
     // 4.Xóa 1 sản phẩm trong giỏ hàng (trả về những sp còn lại trong giỏ của user)
     public List<CartItemResponse> deleteItemFromCart(Long userId, Long cartItemId) {
         ShoppingCart cart = shoppingCartRepository.findByUser_UserIdAndShoppingCartId(userId, cartItemId).orElseThrow(() ->
-                new ResourceNotFoundException("Không tìm thấy sản phẩm có id " + cartItemId + " trong giỏ hàng"));
+                new ResourceNotFoundException("Không tìm thấy sản phẩm trong giỏ hàng, cardItemId: " + cartItemId));
         shoppingCartRepository.delete(cart);
         return findAllCartItems(userId);
     }
